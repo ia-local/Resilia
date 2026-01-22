@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RESILIA 2026 - Présentation du Projet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- THÈME GOUVERNEMENTAL (Optimisé) --- */
+        :root {
+            --gov-blue: #000091; 
+            --gov-red: #E1000F;
+            --gov-light: #F5F7FA;
+            --gov-white: #FFFFFF;
+            --gov-text: #1E1E1E;
+            --gov-accent: #27AE60; 
+            --gov-warning: #FF914D;
+            --gov-border: #E5E5E5;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --code-bg: #1e1e1e;
+            --code-text: #00ff41;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--gov-light);
+            color: var(--gov-text);
+            font-family: 'Inter', -apple-system, sans-serif;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- HEADER --- */
+        .gov-header {
+            background: var(--gov-white);
+            padding: 1rem 5%;
+            border-bottom: 3px solid var(--gov-blue);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .gov-logo {
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: var(--gov-text);
+            line-height: 1.1;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .marianne-block {
+             display: inline-block;
+             border-right: 1px solid #ddd;
+             padding-right: 15px;
+        }
+        
+        .gov-title {
+            color: var(--gov-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .gov-nav a {
+            text-decoration: none;
+            color: var(--gov-text);
+            font-weight: 500;
+            margin-left: 2rem;
+            font-size: 0.9rem;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+        .gov-nav a.active, .gov-nav a:hover {
+            color: var(--gov-blue);
+            border-bottom: 2px solid var(--gov-blue);
+        }
+
+        /* --- DASHBOARD LAYOUT --- */
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 3rem;
+            align-items: flex-start;
+            flex: 1;
+        }
+
+        /* Colonne de Gauche (Menu) */
+        .left-aside {
+            flex: 0 0 260px;
+            background: white;
+            border: 1px solid var(--gov-border);
+            border-radius: 4px;
+            padding: 1rem 0;
+            position: sticky;
+            top: 100px;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-btn {
+            display: block;
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            text-align: left;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: #555;
+            cursor: pointer;
+            border-left: 4px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background-color: #f4f6f9;
+            color: var(--gov-blue);
+        }
+
+        .nav-btn.active {
+            background-color: #f0f3ff;
+            color: var(--gov-blue);
+            border-left-color: var(--gov-blue);
+            font-weight: 700;
+        }
+
+        /* Colonne de Droite (Contenu) */
+        .main-viewer {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- HERO & TEXT --- */
+        .hero-section {
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--gov-border);
+            padding-bottom: 2rem;
+        }
+
+        .hero-section h1 {
+            font-size: 2.5rem;
+            color: var(--gov-blue);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            font-weight: 800;
+        }
+
+        .tagline {
+            font-size: 1.25rem;
+            color: #444;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag-pill {
+            display: inline-block;
+            background: #e8edff;
+            color: var(--gov-blue);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 10px;
+        }
+
+        /* --- CARDS & LISTS --- */
+        .info-card {
+            background: var(--gov-white);
+            padding: 2rem;
+            border-radius: 4px;
+            border: 1px solid var(--gov-border);
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--gov-blue);
+        }
+
+        .info-card h2 {
+            color: var(--gov-text);
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .law-quote {
+            border-left: 4px solid var(--gov-blue);
+            padding: 1rem 1.5rem;
+            background: #f0f3f9;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: #333;
+        }
+
+        .card-body ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 1rem;
+        }
+
+        .card-body li {
+            background: #fff;
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+            border-left: 4px solid var(--gov-accent);
+            border-radius: 0 4px 4px 0;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card-body li.warning { border-left-color: var(--gov-warning); }
+        .card-body li.blue { border-left-color: var(--gov-blue); }
+
+        .card-body li strong {
+            color: var(--gov-blue);
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        /* --- TABLE STYLES --- */
+        .gov-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+        
+        .gov-table th, .gov-table td {
+            border: 1px solid var(--gov-border);
+            padding: 12px 15px;
+            text-align: left;
+        }
+        
+        .gov-table th {
+            background-color: #f4f6f9;
+            color: var(--gov-blue);
+            font-weight: 600;
+        }
+        
+        .gov-table tr:nth-child(even) {
+            background-color: #fafbfc;
+        }
+
+        /* --- TERMINAL / ASCII VIEW --- */
+        .terminal-box {
+            background: var(--code-bg);
+            color: var(--code-text);
+            font-family: 'Fira Code', monospace;
+            padding: 1.5rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin-bottom: 2rem;
+            border: 1px solid #333;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+        }
+        
+        .terminal-header {
+            color: #888;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed #444;
+            padding-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        pre { margin: 0; }
+
+        /* --- FOOTER & BUTTONS --- */
+        .floating-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--gov-blue);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(0,0,145,0.3);
+            z-index: 200;
+            font-weight: bold;
+            border: none;
+            transition: transform 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .floating-btn:hover {
+            transform: translateY(-2px);
+            background: #000075;
+        }
+
+        .hud-footer {
+            text-align: center;
+            padding: 2rem 0;
+            font-size: 0.8rem;
+            color: #666;
+            background: var(--gov-white);
+            border-top: 1px solid var(--gov-border);
+            margin-top: auto;
+        }
+
+        /* Responsive Mobile */
+        @media (max-width: 768px) {
+            .dashboard-container { flex-direction: column; padding: 0 1rem; }
+            .left-aside { width: 100%; position: relative; top: 0; margin-bottom: 1rem; }
+            .gov-header { flex-direction: column; text-align: center; gap: 1rem; }
+            .hero-section h1 { font-size: 1.8rem; }
+            .gov-table { display: block; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="gov-header">
+        <div class="gov-logo">
+            <div class="marianne-block">
+                RÉPUBLIQUE<br>NUMÉRIQUE
+            </div>
+            <span class="gov-title">PROJET RESILIA 2026</span>
+        </div>
+        <nav class="gov-nav">
+            <a href="#" onclick="showSection('concept')" class="active">Le Concept</a>
+            <a href="#" onclick="showSection('identity')">Nomenclature</a>
+            <a href="#" onclick="showSection('gameplay')">Gameplay</a>
+            <a href="#" onclick="showSection('com')">Communication</a>
+        </nav>
+    </header>
+
+    <div class="dashboard-container">
+        
+        <aside class="left-aside">
+            <button class="nav-btn active" onclick="showSection('concept')" id="btn-concept">
+                📂 1. Vision & Concept
+            </button>
+            <button class="nav-btn" onclick="showSection('identity')" id="btn-identity">
+                🏙️ 2. Identité Cyber-Rurale
+            </button>
+            <button class="nav-btn" onclick="showSection('gameplay')" id="btn-gameplay">
+                🎮 3. Mécaniques de Jeu
+            </button>
+            <button class="nav-btn" onclick="showSection('visuals')" id="btn-visuals">
+                📺 4. Assets Visuels (ASCII)
+            </button>
+            <button class="nav-btn" onclick="showSection('com')" id="btn-com">
+                📢 5. Stratégie Réseaux
+            </button>
+        </aside>
+
+        <main class="main-viewer">
+
+            <section id="concept" class="content-section active">
+                <div class="hero-section">
+                    <span class="tag-pill">BET 647</span> <span class="tag-pill">MUNICIPALES 2026</span>
+                    <h1>RESILIA 2026 : CODE CIVIL EDITION</h1>
+                    <p class="tagline">"Et si on reconstruisait la France, une ligne de code à la fois ?"</p>
+                    <p>Un simulateur de stratégie municipale où le droit et le code fusionnent pour sauver les territoires abandonnés.</p>
+                </div>
+
+                <div class="info-card">
+                    <h2>Le Synopsis</h2>
+                    <p>Vous êtes le Maire de <strong>Villheurville</strong>, un village abandonné de 15 habitants avec 0 budget. Votre mission : atteindre l'autonomie alimentaire et financière avant les élections de 2026.</p>
+                    <div class="law-quote">
+                        "La propriété du sol emporte la propriété du dessus et du dessous. Tout ce qui s'unit et s'incorpore à la chose appartient au propriétaire."
+                        <cite>— Article 551 & Inspiration Art. 5 Code Civil</cite>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h2>Vos 3 Armes</h2>
+                    <div class="card-body">
+                        <ul>
+                            <li class="blue">
+                                <strong>1. Le Droit (Smart Contracts)</strong>
+                                Utiliser le Code Civil pour transformer des squats en propriétés d'usage via la preuve de travail.
+                            </li>
+                            <li class="blue">
+                                <strong>2. La Tech (Protocole CVNU)</strong>
+                                Valoriser les compétences invisibles des habitants pour générer de la richesse.
+                            </li>
+                            <li class="blue">
+                                <strong>3. L'Économie (RUP Circulaire)</strong>
+                                Chaque salaire versé alimente automatiquement le Revenu Universel de demain.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="identity" class="content-section">
+                <div class="info-card">
+                    <h2>La Nomenclature "Cyber-Rurale"</h2>
+                    <p>Pour fusionner le terroir et la technologie, nous avons renommé le cadastre. L'objectif est de changer la perception du territoire.</p>
+                    
+                    <h3 style="margin-top: 1.5rem; color: var(--gov-blue);">A. L'Instance (Le Village)</h3>
+                    <p>Propositions de noms : <em>Saint-Algo-des-Prés, La Vallée des Nœuds, Open-Source-sur-Orne, Le Hameau Racine.</em></p>
+
+                    <h3 style="margin-top: 1.5rem; color: var(--gov-blue);">B. Le Système Viaire</h3>
+                    <table class="gov-table">
+                        <thead>
+                            <tr>
+                                <th>Terme Classique</th>
+                                <th>Équivalence "Cyber-Rurale"</th>
+                                <th>Exemple Concret</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Rue</td><td><strong>Séquence</strong></td><td>Séquence de la Boulangerie</td></tr>
+                            <tr><td>Avenue / Boulevard</td><td><strong>Bus / Flux</strong></td><td>Grand Flux de la République</td></tr>
+                            <tr><td>Impasse</td><td><strong>Stack (Pile)</strong></td><td>Stack des Tilleuls (Sans issue)</td></tr>
+                            <tr><td>Chemin</td><td><strong>Trace</strong></td><td>Trace des Écoliers</td></tr>
+                            <tr><td>Place</td><td><strong>Hub / Cœur</strong></td><td>Hub de l'Église</td></tr>
+                            <tr><td>Lieu-dit</td><td><strong>Cluster</strong></td><td>Cluster du Moulin</td></tr>
+                            <tr><td>Zone Artisanale</td><td><strong>Runtime</strong></td><td>Runtime Nord</td></tr>
+                            <tr><td>Carrefour</td><td><strong>Switch</strong></td><td>Switch du 8 Mai</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-card">
+                    <h2>Nouveaux Titres de Propriété</h2>
+                    <div class="card-body">
+                        <ul>
+                            <li>
+                                <strong>Adressage 2.0</strong>
+                                Format : <code>[TYPE_ZONE] :: [NOM_DU_FLUX] # [ID]</code><br>
+                                Ex : <code>LAB :: SÉQUENCE_FRICHE # 404</code>
+                            </li>
+                            <li class="warning">
+                                <strong>Bail "Genesis" (Art. 5)</strong>
+                                Un contrat pour les sans-abris : "Pas de loyer en euros, mais un loyer en Maintenance & Data".
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="gameplay" class="content-section">
+                <div class="hero-section">
+                    <h1>La Boucle de Jeu</h1>
+                    <p>Moteur : <code>CORE_SYSTEM_CVNU.js</code></p>
+                </div>
+
+                <div class="info-card">
+                    <h2>Phase 1 : L'Audit (Scan)</h2>
+                    <p>Le joueur utilise le terminal pour scanner le territoire.</p>
+                    <div class="card-body">
+                        <ul>
+                            <li class="warning"><strong>Population :</strong> 15 habitants (Les Irréductibles)</li>
+                            <li class="warning"><strong>Budget :</strong> 0 UTMi (Départ critique)</li>
+                            <li class="warning"><strong>Ressource Manquante :</strong> "Confiance"</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h2>Phase 2 : Le Chantier (Build)</h2>
+                    <p>L'emploi n'est pas une finalité, c'est le <strong>moteur</strong>.</p>
+                    <div class="card-body">
+                        <ul>
+                            <li class="blue">
+                                <strong>COMMANDE : /city job create</strong>
+                                Le Maire lance un chantier (ex: Réhabilitation École).
+                            </li>
+                            <li class="blue">
+                                <strong>ACTION : Attribution</strong>
+                                Un citoyen accepte. Il gagne un salaire + de l'XP CVNU.
+                            </li>
+                            <li class="blue">
+                                <strong>IMPACT : Taxe IA (6.8%)</strong>
+                                Prélevée sur le salaire, elle finance directement le Fonds RUP municipal.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h2>Phase 3 : Élection 2026 (Win Condition)</h2>
+                    <p>Le jeu se termine à J28 ou à la date de l'élection.</p>
+                    <p><strong>Victoire si :</strong> Circularité > 100% ET Confiance > 50%.</p>
+                    <p><strong>Game Over si :</strong> Mise sous tutelle préfectorale (Faillite).</p>
+                </div>
+            </section>
+
+            <section id="visuals" class="content-section">
+                <div class="info-card">
+                    <h2>Assets Visuels (Style Retro-Hacker)</h2>
+                    <p>Esthétique ASCII haute définition pour les réseaux sociaux.</p>
+                </div>
+
+                <h3>📸 VISUEL 1 : Le HUD Tactique</h3>
+                <div class="terminal-box">
+                    <div class="terminal-header">RESILIA_OS :: DASHBOARD_MAIN</div>
+<pre>
+╔════════════════ [ RESILIA_OS v2.0 :: DASHBOARD ] ════════════════╗
+║ 👤 MAIRE [LVL 4]      ║ 📅 J1 / J28 (CYCLE COURT)                ║
+║ 💰 BUDGET: 3,600 UTMi ║ 💠 FONDS RUP: 149.60 € (CRITIQUE)        ║
+╠═══════════════════════╬══════════════════════════════════════════╣
+║ [ACTIFS]              ║ [CARTE TACTIQUE]                         ║
+║ 🏗️ FERME V2 : 15%     ║      [N]                                 ║
+║ 🚧 ÉCOLE    : 0%      ║       |                                  ║
+║ 🕵️ MISSION  : EN COURS║   W── + ──E   [ZONE_CONTACT_OUEST]       ║
+║                       ║       |       (3 Nouveaux Citoyens)      ║
+║ [ALERTE SOCIALE]      ║      [S]      ✅ SIGNATURE VALIDÉE       ║
+║ 👥 POP: 18 (+3)       ║                                          ║
+║ 💖 CONFIANCE: 85%     ║ >_ _                                     ║
+╚═══════════════════════╩══════════════════════════════════════════╝
+</pre>
+                </div>
+
+                <h3>📸 VISUEL 2 : Smart Contract "Genesis"</h3>
+                <div class="terminal-box">
+                    <div class="terminal-header">SOLIDITY :: GENESIS_LEASE.sol</div>
+<pre>
+┌──────────────────────────────────────────────────────────────────┐
+│ 📜 SMART CONTRACT: GENESIS_LEASE_01.sol                          │
+├──────────────────────────────────────────────────────────────────┤
+│ > SIGNATAIRE : CITIZEN_16 (ex-SDF)                               │
+│ > OBJET      : Droit d'Usage "Ruine Lot A"                       │
+│ > CONTREPARTIE : Maintenance Système Hydro                       │
+│                                                                  │
+│ function validateTask(citizen) {                                 │
+│    if (valueCreated > costOfLiving) {                            │
+│       citizen.propertyRights = TRUE;                             │
+│       emit FreedomGranted(citizen);                              │
+│    }                                                             │
+│ }                                                                │
+├──────────────────────────────────────────────────────────────────┤
+│ [STATUS] : SIGNÉ & ENREGISTRÉ SUR LA BLOCKCHAIN MUNICIPALE       │
+└──────────────────────────────────────────────────────────────────┘
+</pre>
+                </div>
+            </section>
+
+            <section id="com" class="content-section">
+                <div class="hero-section">
+                    <h1>Opération Visibilité 2026</h1>
+                    <p>Stratégie pour LinkedIn / Twitter / Discord</p>
+                </div>
+
+                <div class="info-card">
+                    <h2>Proposition de Post (Lancement)</h2>
+                    <div style="background: #f3f6fc; padding: 20px; border-radius: 8px; border: 1px solid #dae0e7;">
+                        <p><strong>Accroche :</strong> J'ai racheté un village abandonné... avec du code. 💻🏚️</p>
+                        <br>
+                        <p>On parle souvent de Smart Cities, mais jamais de Smart Villages. Pour le défi #Bet647, je ne construis pas juste des murs. Je construis un OS pour municipalités.</p>
+                        <br>
+                        <p>🔹 <strong>Le Problème :</strong> 15 habitants, 0 budget, des ruines.<br>
+                        🔹 <strong>La Solution :</strong> Le protocole #CVNU.</p>
+                        <br>
+                        <p>Aujourd'hui (J1), j'ai utilisé un Smart Contract pour transformer 3 squatteurs en "Gardiens de la Paix" propriétaires de leur travail. <br>
+                        Coût pour le contribuable : 0€.<br>
+                        Valeur créée : Infinie.</p>
+                        <br>
+                        <p>Bienvenue dans <strong>RESILIA 2026</strong>. Le premier jeu de stratégie où le but n'est pas de gagner de l'argent, mais de sauver la société.</p>
+                        <br>
+                        <p>👇 <strong>Qui veut tester la Beta ? Tapez "/connect" !</strong></p>
+                        <br>
+                        <p style="color:#0073b1; font-size: 0.9em;">#CityBuilder #CivicTech #BlockchainForGood #Municipales2026</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <button class="floating-btn" onclick="alert('Simulation RESILIA 2026 lancée !')">
+        <span>🚀</span> LANCER LA SIMULATION
+    </button>
+
+    <footer class="hud-footer">
+        RESILIA 2026 © BET 647 • GOUVERNANCE PAR LA DATA • CODE CIVIL ART. 5
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            // Masquer toutes les sections
+            document.querySelectorAll('.content-section').forEach(el => {
+                el.classList.remove('active');
+            });
+            // Désactiver tous les boutons
+            document.querySelectorAll('.nav-btn').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.querySelectorAll('.gov-nav a').forEach(el => {
+                el.classList.remove('active');
+            });
+
+            // Activer la section cible
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Activer le bouton correspondant (Sidebar)
+            const btn = document.getElementById('btn-' + sectionId);
+            if(btn) btn.classList.add('active');
+
+            // Scroll top smooth
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

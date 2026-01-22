@@ -1,0 +1,16 @@
+{
+  "name": "resilia",
+  "version": "1.0.0",
+  "description": "> **Cadre de Valeur Numérique Universel** conforme DDHC Art.16.",
+  "main": "echo.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
